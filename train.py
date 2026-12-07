@@ -1,5 +1,6 @@
 import os
 import pickle
+import json
 import seaborn as sns
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
@@ -69,3 +70,25 @@ for especie in ['Adelie', 'Chinstrap', 'Gentoo']:
     print(f"\nEspecie real: {especie}")
     print(f"JSON Entrada: {dict_entrada}")
     print(f"JSON Respuesta esperada: {{'especie': '{pred}', 'probabilidades': {dict_probs}}}")
+
+
+# 8) Guardamos un resumen de cada especie para la ruta /api/v1/especies/<nombre>
+#    - medias: las medidas medias de cada especie
+#    - rangos: el mínimo y el máximo de cada medida en todo el dataset
+#    Así la API no necesita cargar el dataset (ni seaborn) cuando está desplegada.
+resumen = {
+    'medias': {
+        especie.lower(): {col: round(float(valor), 1) for col, valor in fila.items()}
+        for especie, fila in df.groupby('species')[FEATURES].mean().iterrows()
+    },
+    'rangos': {
+        col: {'min': float(df[col].min()), 'max': float(df[col].max())}
+        for col in FEATURES
+    }
+}
+
+ruta_especies = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'especies.json')
+with open(ruta_especies, 'w', encoding='utf-8') as f:
+    json.dump(resumen, f, indent=4, ensure_ascii=False)
+
+print(f"\nResumen de especies guardado en {ruta_especies}")
