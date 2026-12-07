@@ -205,7 +205,7 @@ El detalle de las ramas, commits y pull requests de este proyecto está en `docs
 Las mismas peticiones del paso 8, cambiando `http://127.0.0.1:5000` por la URL de Render:
 
 ```
-https://<URL-DE-RENDER>/health
+https://pinguinos-api.onrender.com/health
 ```
 
 En el plan gratuito, el servicio se duerme tras 15 minutos sin peticiones. La primera petición después puede tardar hasta un minuto. Antes de presentar, abre `/health` para despertarlo.

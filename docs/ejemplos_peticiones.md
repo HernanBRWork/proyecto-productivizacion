@@ -3,7 +3,7 @@
 Todas las respuestas son reales, sacadas de la API funcionando. En los ejemplos, `URL` es la dirección base del servicio:
 
 - En local: `http://127.0.0.1:5000`
-- Desplegada: `https://<URL-DE-RENDER>`
+- Desplegada: `https://pinguinos-api.onrender.com`
 
 Las peticiones GET se pueden abrir directamente en el navegador. Para la POST hace falta PowerShell, `curl` o Python.
 

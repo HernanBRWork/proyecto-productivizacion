@@ -4,7 +4,7 @@ Proyecto de Productivización del bootcamp de Data Science de The Bridge.
 
 Una API hecha con Flask que recibe las medidas de un pingüino y predice su especie (Adelie, Chinstrap o Gentoo) con un modelo de scikit-learn. Está desplegada en Render.
 
-**URL pública:** https://<URL-DE-RENDER>
+**URL pública:** https://pinguinos-api.onrender.com
 
 ## Equipo
 
@@ -24,7 +24,7 @@ Una API hecha con Flask que recibe las medidas de un pingüino y predice su espe
 Ejemplo:
 
 ```
-https://<URL-DE-RENDER>/api/v1/predict?bill_length_mm=46.1&bill_depth_mm=13.2&flipper_length_mm=211&body_mass_g=4500
+https://pinguinos-api.onrender.com/api/v1/predict?bill_length_mm=46.1&bill_depth_mm=13.2&flipper_length_mm=211&body_mass_g=4500
 ```
 
 ```json

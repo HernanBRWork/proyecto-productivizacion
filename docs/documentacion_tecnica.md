@@ -65,7 +65,7 @@ El modelo se carga **una sola vez al arrancar la app**, fuera de las funciones. 
 | Rama desplegada | `main` |
 | Build command | `pip install -r requirements.txt` |
 | Start command | `gunicorn app:app` |
-| URL | `https://<URL-DE-RENDER>` |
+| URL | `https://pinguinos-api.onrender.com` |
 
 `gunicorn` es el servidor de producción. `app.run()` solo sirve para probar en local. En `app:app`, el primer `app` es el archivo `app.py` y el segundo es la variable `app = Flask(__name__)`.
 
