@@ -78,5 +78,27 @@ def predict_query():
     return jsonify(predecir([medidas])[0])
 
 
+# 7) Ruta con JSON en el CUERPO: predice uno o varios pingüinos
+#    Cuerpo: [{"bill_length_mm": 46.1, "bill_depth_mm": 13.2, "flipper_length_mm": 211, "body_mass_g": 4500}]
+@app.route('/api/v1/predict', methods=['POST'])
+def predict_json():
+    datos = request.get_json(silent=True)
+    if isinstance(datos, dict):
+        datos = [datos]
+    if not isinstance(datos, list) or len(datos) == 0:
+        return jsonify({"error": "Se espera un JSON con un pingüino o una lista de pingüinos"}), 400
+
+    lista_medidas = []
+    for i, pinguino in enumerate(datos):
+        if not isinstance(pinguino, dict):
+            return jsonify({"error": f"El elemento {i} no es un objeto JSON con las 4 medidas"}), 400
+        medidas, error = leer_medidas(pinguino)
+        if error:
+            return jsonify({"error": f"Pingüino {i}: {error}"}), 400
+        lista_medidas.append(medidas)
+
+    return jsonify({"predicciones": predecir(lista_medidas)})
+
+
 if __name__ == "__main__":
     app.run(debug=True)
