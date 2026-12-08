@@ -100,5 +100,21 @@ def predict_json():
     return jsonify({"predicciones": predecir(lista_medidas)})
 
 
+# 8) Manejo de errores generales: respuestas en JSON en lugar de la página HTML de Flask
+@app.errorhandler(404)
+def no_encontrado(e):
+    return jsonify({"error": "La ruta no existe. Rutas disponibles: /health, /api/v1/especies/<nombre>, /api/v1/predict"}), 404
+
+
+@app.errorhandler(405)
+def metodo_no_permitido(e):
+    return jsonify({"error": "Método no permitido en esta ruta"}), 405
+
+
+@app.errorhandler(500)
+def error_interno(e):
+    return jsonify({"error": "Error interno del servidor"}), 500
+
+
 if __name__ == "__main__":
     app.run(debug=True)
