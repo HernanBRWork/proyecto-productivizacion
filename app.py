@@ -1,6 +1,7 @@
 import os
 import json
 import pickle
+import pandas as pd
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)
@@ -22,13 +23,41 @@ with open(os.path.join(CARPETA, 'especies.json'), 'r', encoding='utf-8') as f:
 FEATURES = ['bill_length_mm', 'bill_depth_mm', 'flipper_length_mm', 'body_mass_g']
 
 
-# 2) Ruta de estado: confirma que el servicio está vivo y el modelo cargado
+# 2) Función auxiliar: comprueba las 4 medidas y las convierte a número.
+#    La usan las dos rutas de predicción, así no repetimos código.
+def leer_medidas(datos):
+    medidas = {}
+    for col in FEATURES:
+        if datos.get(col) is None:
+            return None, f"Falta el parámetro '{col}'. Parámetros necesarios: {FEATURES}"
+        try:
+            medidas[col] = float(datos.get(col))
+        except (TypeError, ValueError):
+            return None, f"'{col}' debe ser un número; recibido: '{datos.get(col)}'"
+    return medidas, None
+
+
+# 3) Función auxiliar: pasa una lista de pingüinos por el modelo
+def predecir(lista_medidas):
+    X = pd.DataFrame(lista_medidas, columns=FEATURES)
+    especies = modelo.predict(X)
+    probabilidades = modelo.predict_proba(X)
+    resultados = []
+    for especie, probs in zip(especies, probabilidades):
+        resultados.append({
+            'especie': especie,
+            'probabilidades': {clase: round(float(p), 4) for clase, p in zip(modelo.classes_, probs)}
+        })
+    return resultados
+
+
+# 4) Ruta de estado: confirma que el servicio está vivo y el modelo cargado
 @app.route('/health', methods=['GET'])
 def health():
     return jsonify({"status": "ok", "modelo_cargado": modelo is not None})
 
 
-# 3) Ruta con parámetro en el PATH: medidas medias de una especie
+# 5) Ruta con parámetro en el PATH: medidas medias de una especie
 #    Ejemplo: /api/v1/especies/gentoo
 @app.route('/api/v1/especies/<nombre>', methods=['GET'])
 def especie(nombre):
@@ -37,6 +66,16 @@ def especie(nombre):
     if nombre not in medias:
         return jsonify({"error": f"No existe la especie '{nombre}'. Especies válidas: {list(medias.keys())}"}), 404
     return jsonify({"especie": nombre, "medidas_medias": medias[nombre]})
+
+
+# 6) Ruta con parámetros en la QUERY: predice un pingüino
+#    Ejemplo: /api/v1/predict?bill_length_mm=46.1&bill_depth_mm=13.2&flipper_length_mm=211&body_mass_g=4500
+@app.route('/api/v1/predict', methods=['GET'])
+def predict_query():
+    medidas, error = leer_medidas(request.args)
+    if error:
+        return jsonify({"error": error}), 400
+    return jsonify(predecir([medidas])[0])
 
 
 if __name__ == "__main__":
