@@ -8,9 +8,11 @@ Una API hecha con Flask que recibe las medidas de un pingüino y predice su espe
 
 ## Equipo
 
-- Hernán — modelo
-- Nicolás — API Flask
-- Víctor — entorno, despliegue y documentación
+| Nombre | GitHub | Parte |
+| --- | --- | --- |
+| Hernán Bou | HernanBRWork | Modelo |
+| Nicolás Jiménez | nicolasjh2002-rgb | API Flask |
+| Víctor Sanz | vjsanz | Entorno, despliegue y documentación |
 
 ## Endpoints
 
